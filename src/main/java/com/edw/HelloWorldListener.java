@@ -17,27 +17,23 @@ public class HelloWorldListener {
 
     @CacheEntryCreated
     public void entryCreated(CacheEntryCreatedEvent<Object, Object> event) {
-        if("user-cache".equals(event.getCache().getName()))
-            System.out.println("entryCreated for user-cache with key is " + event.getKey() + " and value is " + event.getValue());
+        if (!event.isPre()) {
+            System.out.println("entryCreated");
+        }
     }
 
     @CacheEntryModified
     public void entryModified(CacheEntryModifiedEvent<String, String> event) {
-        if("user-cache".equals(event.getCache().getName()))
-            System.out.println("entryModified for user-cache with key is " + event.getKey() + " and new value is " + event.getNewValue());
+        if (!event.isPre()) {
+            System.out.println("entryModified");
+        }
     }
 
     @CacheEntryRemoved
     public void entryRemoved(CacheEntryRemovedEvent<String, String> event) {
-        if("user-cache".equals(event.getCache().getName()))
-            System.out.println("entryRemoved for user-cache with key is " + event.getKey() + " and value is " + event.getValue());
+        if (!event.isPre()) {
+            System.out.println("entryRemoved");
+        }
     }
-
-    @CacheEntryExpired
-    public void entryExpired(CacheEntryExpiredEvent<String, String> event) {
-        if("user-cache".equals(event.getCache().getName()))
-            System.out.println("entryExpired for user-cache with key is " + event.getKey() + " and value is " + event.getValue());
-    }
-
 
 }
