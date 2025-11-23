@@ -12,11 +12,7 @@ public class CustomModule implements ModuleLifecycle {
    @Override
    public void cacheManagerStarting(GlobalComponentRegistry gcr, GlobalConfiguration globalConfiguration) {
       CustomModuleConfiguration config = globalConfiguration.module(CustomModuleConfiguration.class);
-      // The config object will be null if the custom module hasn't been configured declaratively via JSON/XML/Yaml
-      // or programmatically when creating the EmbeddedCacheManager GlobalConfiguration
       if (config != null) {
-         // Print out welcome message from CustomModuleConfiguration. If the message attribute hasn't been overridden in
-         // the config, then the default message is printed
          System.out.println("Custom Module Message: " + config.message());
       }
    }
@@ -24,7 +20,7 @@ public class CustomModule implements ModuleLifecycle {
    @Override
    public void cacheStarted(ComponentRegistry cr, String cacheName) {
       System.out.println("Cache " + cacheName + " started!");
-      cr.getComponent(Cache.class).addListener(new HelloWorldListener());
+      if("user-cache".equals(cacheName))
+         cr.getComponent(Cache.class).addListener(new HelloWorldListener());
    }
-
 }
